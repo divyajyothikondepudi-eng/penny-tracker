@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Reports</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/common.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/reports.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+{% include 'components/header.html' %}
+{% include 'components/sidebar.html' %}
+
+<div id="content">
+
+<h1>Financial Analytics</h1>
+
+<!-- =========================
+     FINANCIAL HEALTH SCORE
+========================== -->
+<div class="health-card">
+
+    <h2>Financial Health Score</h2>
+
+    <div class="health-score">
+
+        {{ health_score }}/100
+
+    </div>
+
+   <div class="health-badge {{ health_class }}">
+
+    {{ health_status }}
+
+   </div>
+
+    <p class="health-message">
+
+        {% if health_score >= 80 %}
+            You save more than you spend.
+        {% elif health_score >= 60 %}
+            Your finances are stable.
+        {% else %}
+            Focus on improving savings.
+        {% endif %}
+
+    </p>
+
+</div>
+
+
+<!-- =========================
+     SUMMARY CARDS
+========================== -->
+
+<div class="report-grid">
+
+    <div class="report-card">
+
+        <h3>Total Income</h3>
+
+        <p>
+            ₹{{ "{:,.0f}".format(total_income) }}
+        </p>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>Total Expense</h3>
+
+        <p>
+            ₹{{ "{:,.0f}".format(total_expense) }}
+        </p>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>Total Budget</h3>
+
+        <p>
+            ₹{{ "{:,.0f}".format(total_budget) }}
+        </p>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>Savings</h3>
+
+        <p>
+            ₹{{ "{:,.0f}".format(savings) }}
+        </p>
+
+    </div>
+
+    <div class="report-card">
+
+        <h3>Savings %</h3>
+
+        <p>
+            {{ savings_rate }}%
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     SPENDING PROFILE + PIE CHART
+========================== -->
+
+<div class="analytics-row">
+<div class="spending-profile">
+
+    <h2>🏆 Spending Profile</h2>
+
+    <div class="style-badge">
+
+        {{ spending_style }}
+
+    </div>
+
+    <p class="profile-label">
+
+        Top Spending Category
+
+    </p>
+
+    <h3>
+
+        {{ top_category }}
+
+    </h3>
+
+    <p class="category-amount">
+
+        ₹{{ "{:,.0f}".format(top_category_amount) }} spent
+
+    </p>
+
+</div>
+
+
+
+    <div class="pie-placeholder">
+
+    <h2>Category Breakdown</h2>
+    <canvas id="expensePieChart"></canvas>
+
+</div>
+</div>
+
+
+<!-- =========================
+     TREND GRAPH
+========================== -->
+
+<div class="graph-placeholder">
+
+    <h2>Income vs Expense Trend</h2>
+
+    <canvas id="incomeExpenseChart"></canvas>
+
+</div>
+
+</div>
+
+
+<!-- Flask Data For Pie Chart -->
+<!-- Flask Data For Pie Chart -->
+<script>
+
+const pieLabels = JSON.parse('{{ pie_labels|tojson|safe }}');
+const pieValues = JSON.parse('{{ pie_values|tojson|safe }}');
+const trendLabels = JSON.parse('{{ trend_labels|tojson|safe }}');
+
+const incomeValues = JSON.parse('{{ income_values|tojson|safe }}');
+
+const expenseValues = JSON.parse('{{ expense_values|tojson|safe }}');
+</script>
+<!-- Reports JS -->
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+
+<!-- Common JS -->
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+
+</body>
+</html>
+
+</body>
+
+</html>

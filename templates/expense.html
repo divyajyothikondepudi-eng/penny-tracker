@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Expense</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/expense.css') }}">
+
+</head>
+
+<body>
+
+{% include 'components/header.html' %}
+{% include 'components/sidebar.html' %}
+
+<div id="content">
+
+    <h1>Expense</h1>
+
+    <!-- TOTAL EXPENSE CARD -->
+    <div class="expense-card">
+
+        <div class="icon">💸</div>
+
+        <h3>Total Expense</h3>
+
+        <p>
+            ₹{{ "{:,.0f}".format(total_expense).replace(",", "X").replace("X", ",") }}
+        </p>
+
+    </div>
+
+    <!-- ADD BUTTON -->
+    <button class="btn" onclick="openAddPopup()">+ Add Expense</button>
+
+    <!-- POPUP -->
+    <div id="expensePopup" class="popup">
+
+        <form action="/add_expense" method="POST" class="popup-content" id="expenseForm">
+            <span class="close-btn" onclick="closePopup()">×</span>
+
+
+            <h2 id="popupTitle">Add Expense</h2>
+
+            <input type="hidden" name="id" id="expenseId">
+
+            <input type="number" name="amount" id="amountField" placeholder="Amount" required>
+
+            <select name="category" id="categoryField" required>
+
+                <option value="">Select Category</option>
+                <option value="Food">🍔 Food</option>
+                <option value="Travel">🚗 Travel</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Rent">🏠 Rent</option>
+                <option value="Bills">💡 Bills</option>
+                <option value="Health">🏥 Health</option>
+                <option value="Education">📚 Education</option>
+                <option value="Other">📦 Other</option>
+
+            </select>
+
+            <input type="date" name="date" id="dateField" required>
+
+            <textarea name="description" id="descField" placeholder="Description (Optional)"></textarea>
+
+            <button type="submit">Save</button>
+            <button type="button" onclick="closePopup()">Cancel</button>
+
+        </form>
+
+    </div>
+
+    <!-- DELETE POPUP -->
+    <div id="deletePopup" class="popup">
+
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeDeletePopup()">×</span>
+
+            <h2>Delete Expense?</h2>
+            <p>This action cannot be undone</p>
+            <a id="deleteLink">
+                <button style="background:red;color:white;">Yes, Delete</button>
+            </a>
+
+            <button type="button" onclick="closeDeletePopup()">Cancel</button>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    
+<!-- ================= TABLE ================= -->
+<div class="records">
+
+    <h2>Recent Expense Records</h2>
+
+    {% if expense_records|length == 0 %}
+
+        <p>No records found</p>
+
+    {% else %}
+
+    <!-- FIRST 5 RECORDS -->
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for row in expense_records[:5] %}
+
+        <tr>
+
+            <td>{{ row[3] }}</td>
+
+            <!-- CATEGORY WITH ICONS -->
+            <td>
+                {% if row[2] == 'Food' %}
+                    🍔 Food
+                {% elif row[2] == 'Travel' %}
+                    🚗 Travel
+                {% elif row[2] == 'Shopping' %}
+                    🛍️ Shopping
+                {% elif row[2] == 'Rent' %}
+                    🏠 Rent
+                {% elif row[2] == 'Bills' %}
+                    💡 Bills
+                {% elif row[2] == 'Health' %}
+                    🏥 Health
+                {% elif row[2] == 'Education' %}
+                    📚 Education
+                {% else %}
+                    📦 Other
+                {% endif %}
+            </td>
+
+            <td>₹{{ row[1] }}</td>
+
+            <td>
+                <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
+                    ✏️
+                </button>
+            </td>
+
+            <td>
+                <button onclick="openDeletePopup('{{ row[0] }}')">
+                    🗑️
+                </button>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% endif %}
+
+
+    <!-- ================= VIEW MORE ================= -->
+    {% if expense_records|length > 5 %}
+
+        <button onclick="toggleViewMore()" class="btn-small">
+            View More
+        </button>
+
+        <div id="moreRecords" style="display:none">
+
+            <table>
+
+                {% for row in expense_records[5:] %}
+
+                <tr>
+
+                    <td>{{ row[3] }}</td>
+
+                    <td>
+                        {% if row[2] == 'Food' %}
+                            🍔 Food
+                        {% elif row[2] == 'Travel' %}
+                            🚗 Travel
+                        {% elif row[2] == 'Shopping' %}
+                            🛍️ Shopping
+                        {% elif row[2] == 'Rent' %}
+                            🏠 Rent
+                        {% elif row[2] == 'Bills' %}
+                            💡 Bills
+                        {% elif row[2] == 'Health' %}
+                            🏥 Health
+                        {% else %}
+                            📦 Other
+                        {% endif %}
+                    </td>
+
+                    <td>₹{{ row[1] }}</td>
+
+                    <td>
+                        <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
+                            ✏️
+                        </button>
+                    </td>
+
+                    <td>
+                        <button onclick="openDeletePopup('{{ row[0] }}')">
+                            🗑️
+                        </button>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    {% endif %}
+
+</div>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/expense.js') }}"></script>
+
+
+</body>
+</html>

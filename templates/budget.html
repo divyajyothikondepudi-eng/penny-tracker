@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Budget</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/common.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/budget.css') }}">
+
+</head>
+
+<body>
+
+{% include 'components/header.html' %}
+{% include 'components/sidebar.html' %}
+
+<div id="content">
+
+    <h1>Budget</h1>
+
+    <!-- INSIGHTS CARD -->
+
+    <div class="insights-card">
+
+        <div class="icon">💡</div>
+
+        <h3>Budget Insights</h3>
+
+        {% if budget_records|length == 0 %}
+
+            <p>Create a budget to start tracking your spending.</p>
+
+        {% else %}
+
+            <p>Monitor your budgets regularly and avoid overspending.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- ADD BUDGET BUTTON -->
+
+    <button class="btn" onclick="openAddPopup()">
+        + Add Budget
+    </button>
+
+    <!-- ADD / EDIT POPUP -->
+
+    <div id="budgetPopup" class="popup">
+
+        <div class="popup-content">
+
+            <span class="close-btn"
+                  onclick="closePopup()">
+                &times;
+            </span>
+
+            <h2 id="popupTitle">
+                Add Budget
+            </h2>
+
+            <form id="budgetForm"
+                  action="/add_budget"
+                  method="POST">
+
+                <input
+                    type="hidden"
+                    id="budgetId"
+                    name="id">
+
+                <select
+                    name="category"
+                    id="categoryField"
+                    required>
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                    <option value="Food">
+                        🍔 Food
+                    </option>
+
+                    <option value="Shopping">
+                        🛍 Shopping
+                    </option>
+
+                    <option value="Travel">
+                        🚗 Travel
+                    </option>
+
+                    <option value="Rent">
+                        🏠 Rent
+                    </option>
+
+                    <option value="Bills">
+                        💡 Bills
+                    </option>
+
+                    <option value="Health">
+                        🏥 Health
+                    </option>
+
+                    <option value="Education">
+                        📚 Education
+                    </option>
+
+                    <option value="Entertainment">
+                        🎬 Entertainment
+                    </option>
+
+                    <option value="Other">
+                        📦 Other
+                    </option>
+
+                </select>
+
+                <input
+                    type="number"
+                    name="budget_amount"
+                    id="amountField"
+                    placeholder="Budget Amount"
+                    required>
+
+                <button type="submit">
+                    Save
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- DELETE POPUP -->
+
+    <div id="deletePopup" class="popup">
+
+        <div class="popup-content delete-card">
+
+            <h2>Delete Budget?</h2>
+
+            <p>
+                This action cannot be undone.
+            </p>
+
+            <div class="delete-actions">
+
+                <a id="deleteLink">
+                    <button type="button"
+                            class="delete-btn">
+                        Delete
+                    </button>
+                </a>
+
+                <button type="button"
+                        onclick="closeDeletePopup()">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BUDGET CARDS -->
+
+    <div class="budget-grid">
+
+        {% for budget in budget_records %}
+
+        <div class="budget-card">
+
+            <div class="card-header">
+
+                <h3>
+
+                    {% if budget.category == 'Food' %}
+                        🍔 Food
+                    {% elif budget.category == 'Shopping' %}
+                        🛍 Shopping
+                    {% elif budget.category == 'Travel' %}
+                        🚗 Travel
+                    {% elif budget.category == 'Rent' %}
+                        🏠 Rent
+                    {% elif budget.category == 'Bills' %}
+                        💡 Bills
+                    {% elif budget.category == 'Health' %}
+                        🏥 Health
+                    {% elif budget.category == 'Education' %}
+                        📚 Education
+                    {% elif budget.category == 'Entertainment' %}
+                        🎬 Entertainment
+                    {% else %}
+                        📦 Other
+                    {% endif %}
+
+                </h3>
+
+                {% if budget.usage < 80 %}
+
+                    <span class="badge safe">
+                        Safe
+                    </span>
+
+                {% elif budget.usage < 100 %}
+
+                    <span class="badge warning">
+                        Warning
+                    </span>
+
+                {% else %}
+
+                    <span class="badge exceeded">
+                        Exceeded
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            <p>
+                <strong>Budget:</strong>
+                ₹{{ budget.budget }}
+            </p>
+
+            <p>
+                <strong>Spent:</strong>
+                ₹{{ budget.spent }}
+            </p>
+
+            <p>
+                <strong>Remaining:</strong>
+                ₹{{ budget.remaining }}
+            </p>
+
+           <div class="progress">
+
+                {% if budget.usage >= 100 %}
+
+                <div class="progress-fill danger"data-width="{{ budget.progress_width }}">
+                </div>
+
+                {% elif budget.usage >= 80 %}
+
+                <div class="progress-fill warning-fill"data-width="{{ budget.progress_width }}">
+                </div>
+
+                {% else %}
+
+                <div class="progress-fill safe-fill"
+                data-width="{{ budget.progress_width }}">
+                </div>
+
+                {% endif %}
+
+                </div>
+
+            {% if budget.usage >= 100 %}
+
+                <p class="warning-text">
+                    ⚠️ Reduce spending on {{ budget.category }}.
+                </p>
+
+            {% elif budget.usage >= 80 %}
+
+                <p class="warning-text">
+                    ⚠️ Budget limit is approaching.
+                </p>
+
+            {% endif %}
+
+            <div class="card-actions">
+
+                <button
+                    onclick="openEditPopup(
+                    '{{ budget.id }}',
+                    '{{ budget.category }}',
+                    '{{ budget.budget }}'
+                    )">
+                    ✏️
+                </button>
+
+                <button
+                    onclick="openDeletePopup('{{ budget.id }}')">
+                    🗑️
+                </button>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/budget.js') }}"></script>
+
+</body>
+</html> 

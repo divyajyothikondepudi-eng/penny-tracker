@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>PENNY TRACKER</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}">
+
+    <h1>PENNY TRACKER</h1>
+
+</header>
+
+<section>
+
+    <pre>
+Track income, expenses, and budgets all in one place.
+
+PennyTracker gives you clear insights to spend wisely and save for your future.
+    </pre>
+
+    <button onclick="openLogin()">
+        GET STARTED
+    </button>
+<div id="login" class="popup">
+
+    <button class="close-btn" onclick="closeLogin()">
+        &times;
+    </button>
+
+    <h2>Login</h2>
+
+    <form action="/login" method="POST">
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Don't have an account?
+
+        <a href="#" onclick="openRegister()">
+            Register
+        </a>
+    </p>
+
+</div>
+<div id="register" class="popup">
+
+    <button class="close-btn" onclick="closeRegister()">
+        &times;
+    </button>
+
+    <h2>Register</h2>
+
+    <form action="/register" method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Full Name"
+            required>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            required>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required>
+        <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm Password"
+            required>
+
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+
+</div>
+</section>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<div id="overlay"></div>
+</body>
+
+</html>

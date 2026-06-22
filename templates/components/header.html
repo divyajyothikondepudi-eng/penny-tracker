@@ -1,0 +1,263 @@
+<head>
+    <style>
+:root{
+    --avatar-color: {{ avatar_color }};
+}
+</style>
+</head>
+<header>
+
+    <button id="menu-btn" onclick="toggleSidebar()">
+        ☰
+    </button>
+
+    <h2>PENNY TRACKER</h2>
+
+    <div class="profile-menu">
+
+        <div class="profile-avatar"
+        onclick="toggleProfileDropdown()">
+
+            {% if user_profile_image %}
+
+                <img src="{{ user_profile_image }}">
+
+            {% else %}
+
+                {{ user_initials }}
+
+            {% endif %}
+
+        </div>
+
+        <div id="profileDropdown"
+             class="profile-dropdown">
+
+
+        <div class="dropdown-avatar">
+                 
+                {% if user_profile_image %}
+
+                    <img src="{{ user_profile_image }}">
+
+                {% else %}
+
+                    {{ user_initials }}
+
+                {% endif %}
+
+            </div>
+
+            <p class="dropdown-email">
+
+                {{ user_email }}
+
+            </p>
+
+            <hr>
+
+            <a href="#"
+               onclick="openProfilePopup()">
+
+                👤 Profile
+
+            </a>
+
+            <a href="#"
+               onclick="openSettingsPopup()">
+
+                ⚙️ Settings
+
+            </a>
+
+            <hr>
+
+            <a href="/logout">
+
+                → Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+<body>
+    <!-- PROFILE POPUP -->
+
+<div id="profilePopup" class="popup">
+
+    <div class="popup-content profile-card">
+
+        <span class="close-btn"
+              onclick="closeProfilePopup()">
+            &times;
+        </span>
+
+        <div class="profile-image">
+
+    {% if user_profile_image %}
+
+        <img src="{{ user_profile_image }}">
+
+    {% else %}
+
+        <div class="profile-initials">
+
+            {{ user_initials }}
+
+        </div>
+
+    {% endif %}
+
+    <form id="uploadForm"
+          action="/upload_profile_image"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               id="profileImageInput"
+               name="profile_image"
+              accept=".jpg,.jpeg,.png"
+               hidden>
+
+        <div class="camera-icon"
+             onclick="document.getElementById('profileImageInput').click()">
+
+            📷
+
+        </div>
+
+    </form>
+
+</div>
+
+        <h2>{{ user_name }}</h2>
+
+        <p>{{ user_email }}</p>
+
+        <div class="member-since">
+
+            <h4>Member Since</h4>
+
+            <p>{{ user_created_at }}</p>
+
+        </div>
+
+        <hr>
+
+
+    </div>
+
+</div>
+<!-- SETTINGS POPUP -->
+
+<div id="settingsPopup" class="popup">
+
+    <div class="popup-content settings-card">
+
+        <span class="close-btn"
+              onclick="closeSettingsPopup()">
+            &times;
+        </span>
+
+        <h2>⚙️ Settings</h2>
+
+        <div class="settings-container">
+
+            <div class="settings-sidebar">
+
+                <button onclick="showSettingsTab('notifications')">
+                    🔔 Notifications
+                </button>
+
+                <button onclick="showSettingsTab('appearance')">
+                    🌙 Appearance
+                </button>
+
+                <button onclick="showSettingsTab('security')">
+                    🔐 Security
+                </button>
+
+            </div>
+
+            <div class="settings-content">
+
+                <!-- Notifications -->
+
+                <div id="notificationsTab"
+                     class="settings-tab">
+
+                    <h3>🔔 Notifications</h3>
+
+                    <p>Coming Soon</p>
+
+                </div>
+
+                <!-- Appearance -->
+
+                <div id="appearanceTab"
+                class="settings-tab"
+                style="display:none;">
+
+                <h3>🌙 Appearance</h3>
+
+                <p>Dark Mode</p>
+
+                <p class="setting-desc">
+                Switch between light and dark theme
+                </p>
+
+                <label class="switch">
+
+                <input type="checkbox"
+                id="darkModeToggle">
+
+                <span class="slider"></span>
+
+                </label>
+
+                </div>
+
+                <!-- Security -->
+
+                <div id="securityTab"
+                     class="settings-tab"
+                     style="display:none;">
+
+                    <h3>🔐 Security</h3>
+
+                    <form action="/change_password" method="POST">
+
+                    <input type="password"
+                    name="current_password"
+                    placeholder="Current Password"
+                    required>
+
+                    <input type="password"
+                    name="new_password"
+                    placeholder="New Password"
+                    required>
+
+                    <input type="password"
+                    name="confirm_password"
+                    placeholder="Confirm New Password"
+                    required>
+
+                    <button type="submit">
+                    Update Password
+                    </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</body>

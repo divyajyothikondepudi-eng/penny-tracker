@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Income</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/income.css') }}">
+
+</head>
+
+<body>
+
+{% include 'components/header.html' %}
+{% include 'components/sidebar.html' %}
+
+<div id="content">
+
+    <h1>Income</h1>
+
+    <!-- TOTAL INCOME CARD -->
+    <div class="income-card">
+
+        <div class="icon">💰</div>
+
+        <h3>Total Income</h3>
+
+        <p>
+            ₹{{ "{:,.0f}".format(total_income).replace(",", "X").replace("X", ",") }}
+        </p>
+
+    </div>
+
+    <!-- ADD BUTTON -->
+    <button class="btn" onclick="openAddPopup()">+ Add Income</button>
+
+    <!-- ================= ADD / EDIT POPUP ================= -->
+    <div id="incomePopup" class="popup">
+
+        <form id="incomeForm" action="/add_income" method="POST" class="popup-content">
+
+            <span class="close-btn" onclick="closePopup()">×</span>
+
+            <h2 id="popupTitle">Add Income</h2>
+
+            <input type="hidden" name="id" id="incomeId">
+
+            <input type="number" name="amount" id="amountField" placeholder="Amount" required>
+
+            <select name="source" id="sourceField" required>
+
+                <option value="">📂 Select Source</option>
+                <option value="Salary">💼 Salary</option>
+                <option value="Freelancing">💻 Freelancing</option>
+                <option value="Business">🏢 Business</option>
+                <option value="Investment">📈 Investment</option>
+                <option value="Gift">🎁 Gift</option>
+                <option value="Other">📦 Other</option>
+
+            </select>
+
+            <input type="date" name="date" id="dateField" required>
+
+            <textarea name="description" id="descField" placeholder="Description (Optional)"></textarea>
+
+            <button type="submit">Save</button>
+            <button type="button" onclick="closePopup()">Cancel</button>
+
+        </form>
+
+    </div>
+
+    <!-- ================= DELETE CONFIRM POPUP ================= -->
+    <div id="deletePopup" class="popup">
+
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeDeletePopup()">×</span>
+            <h2>Delete this income?</h2>
+
+            <p>This action cannot be undone.</p>
+
+            <a id="deleteLink">
+                <button style="background:red;color:white;">Yes, Delete</button>
+            </a>
+
+            <button type="button" onclick="closeDeletePopup()">Cancel</button>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="records">
+
+        <h2>Recent Income Records</h2>
+
+        {% if income_records|length == 0 %}
+
+            <p>No records found</p>
+
+        {% else %}
+
+        <table>
+
+            <tr>
+                <th>Date</th>
+                <th>Source</th>
+                <th>Amount</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+
+            {% for row in income_records[:5] %}
+
+            <tr>
+
+                <td>{{ row[3] }}</td>
+
+                <!-- SOURCE ICONS -->
+                <td>
+                    {% if row[2] == 'Salary' %}
+                        💼 Salary
+                    {% elif row[2] == 'Freelancing' %}
+                        💻 Freelancing
+                    {% elif row[2] == 'Business' %}
+                        🏢 Business
+                    {% elif row[2] == 'Investment' %}
+                        📈 Investment
+                    {% elif row[2] == 'Gift' %}
+                        🎁 Gift
+                    {% else %}
+                        📦 Other
+                    {% endif %}
+                </td>
+
+                <td>₹{{ row[1] }}</td>
+
+                <td>
+                    <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
+                        ✏️
+                    </button>
+                </td>
+
+                <td>
+                    <button onclick="openDeletePopup('{{ row[0] }}')">🗑️</button>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% endif %}
+
+        <!-- VIEW MORE -->
+        {% if income_records|length > 5 %}
+
+            <button onclick="toggleViewMore()" class="btn-small">
+                View More
+            </button>
+
+            <div id="moreRecords" style="display:none">
+
+                <table>
+
+                    {% for row in income_records[5:] %}
+
+                    <tr>
+
+                        <td>{{ row[3] }}</td>
+
+                        <td>
+                            {% if row[2] == 'Salary' %}
+                                💼 Salary
+                            {% elif row[2] == 'Freelancing' %}
+                                💻 Freelancing
+                            {% elif row[2] == 'Business' %}
+                                🏢 Business
+                            {% elif row[2] == 'Investment' %}
+                                📈 Investment
+                            {% elif row[2] == 'Gift' %}
+                                🎁 Gift
+                            {% else %}
+                                📦 Other
+                            {% endif %}
+                        </td>
+
+                        <td>₹{{ row[1] }}</td>
+
+                        <td>
+                            <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
+                                ✏️
+                            </button>
+                        </td>
+
+                        <td>
+                            <button onclick="openDeletePopup('{{ row[0] }}')">🗑️</button>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+<script src="{{ url_for('static', filename='js/common.js')}}"></script>
+<script src="{{ url_for('static', filename='js/income.js') }}"></script>
+
+</body>
+
+</html>

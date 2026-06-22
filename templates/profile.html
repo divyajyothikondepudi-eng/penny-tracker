@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/common.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/profile.css') }}">
+
+</head>
+
+<body>
+
+{% include 'components/header.html' %}
+{% include 'components/sidebar.html' %}
+
+<div id="content">
+
+    <div class="profile-card">
+
+        <div class="profile-image">
+
+            {% if profile_image %}
+
+                <img src="{{ profile_image }}">
+
+            {% else %}
+
+                <div class="initials">
+
+                {{ initials }}
+
+                </div>
+            {% endif %}
+
+            <div class="camera-icon">
+                📷
+            </div>
+
+        </div>
+
+        <h2>{{ name }}</h2>
+
+        <p>{{ email }}</p>
+
+        <div class="member-since">
+
+            <h4>Member Since</h4>
+
+            <p>{{ created_at }}</p>
+
+        </div>
+
+        <hr>
+
+        <button class="change-password-btn">
+
+            🔒 Change Password
+
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

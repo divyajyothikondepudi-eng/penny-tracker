@@ -1,0 +1,910 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+
+    height:70px;
+
+    background-color:powderblue;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:0 20px;
+
+    border-bottom:1px solid #ccc;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+}
+
+header h2{
+
+    margin-left:20px;
+
+    font-size:24px;
+}
+
+
+/* =========================
+   MENU BUTTON
+========================= */
+
+#menu-btn{
+
+    border:none;
+
+    background:none;
+
+    font-size:28px;
+
+    cursor:pointer;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+#sidebar{
+
+    position:fixed;
+
+    top:70px;
+
+    left:0;
+
+    width:230px;
+
+    height:100vh;
+
+    background-color:#f4f4f4;
+
+    border-right:1px solid #ddd;
+
+    padding-top:20px;
+
+    transition:0.3s;
+}
+
+#sidebar a{
+
+    display:block;
+
+    text-decoration:none;
+
+    color:black;
+
+    padding:15px 25px;
+
+    font-size:18px;
+}
+
+#sidebar a:hover{
+
+    background-color:powderblue;
+}
+
+
+/* =========================
+   SIDEBAR CLOSED
+========================= */
+
+#sidebar.closed{
+
+    width:0;
+
+    overflow:hidden;
+
+    padding-top:0;
+
+    border:none;
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+#content{
+
+    margin-left:230px;
+
+    padding:30px;
+
+    transition:0.3s;
+}
+
+#content.expanded{
+
+    margin-left:0;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:15px;
+}
+
+th{
+
+    background-color:powderblue;
+
+    padding:12px;
+
+    text-align:left;
+}
+
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #ddd;
+}
+
+tbody tr:hover{
+
+    background-color:#f5f5f5;
+}
+.profile-avatar,
+.dropdown-avatar,
+.profile-initials{
+
+    background: var(--avatar-color);
+    
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+
+    cursor:pointer;
+}
+/* =========================
+PROFILE DROPDOWN
+========================= */
+
+.profile-menu{
+
+    margin-left:auto;
+
+    position:relative;
+}
+
+
+.profile-avatar{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+    
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    overflow:hidden;
+}
+
+.profile-avatar img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+}
+
+.profile-dropdown{
+
+    display:none;
+
+    position:absolute;
+
+    top:55px;
+
+    right:0;
+
+    width:240px;
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.15);
+
+    z-index:9999;
+}
+
+.dropdown-avatar{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
+
+    overflow:hidden;
+}
+
+.dropdown-avatar img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+}
+
+.dropdown-email{
+
+    text-align:center;
+
+    margin:12px 0;
+}
+
+.profile-dropdown hr{
+
+    margin:10px 0;
+}
+
+.profile-dropdown a{
+
+    display:block;
+
+    padding:10px;
+
+    text-decoration:none;
+
+    color:black;
+
+    border-radius:8px;
+}
+
+.profile-dropdown a:hover{
+
+    background:#f5f5f5;
+}
+/* =========================
+POPUP
+========================= */
+
+.popup{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,0.4);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+}
+
+.popup-content{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:12px;
+
+    position:relative;
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.2);
+}
+
+.close-btn{
+
+    position:absolute;
+
+    top:12px;
+
+    right:15px;
+
+    font-size:28px;
+
+    cursor:pointer;
+}
+/* =========================
+PROFILE POPUP
+========================= */
+
+.profile-card{
+
+    width:400px;
+
+    text-align:center;
+}
+
+.profile-image{
+
+    position:relative;
+
+    width:100px;
+
+    height:100px;
+
+    margin:10px auto 20px;
+}
+
+.profile-initials{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:32px;
+
+    font-weight:bold;
+}
+
+.profile-image img{
+
+    width:100%;
+
+    height:100%;
+
+    border-radius:50%;
+
+    object-fit:cover;
+}
+
+.camera-icon{
+
+    position:absolute;
+
+    bottom:0;
+
+    right:0;
+
+    width:30px;
+
+    height:30px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+}
+
+.member-since{
+
+    margin:20px 0;
+}
+
+.change-password-btn{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:powderblue;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+/* =========================
+SETTINGS POPUP
+========================= */
+
+.settings-card{
+    width:750px !important;
+    max-width:95%;
+    min-height:350px;
+}
+
+.settings-container{
+
+    display:flex;
+
+    margin-top:20px;
+}
+
+.settings-sidebar{
+
+    width:220px;
+
+    border-right:1px solid #ddd;
+
+    padding-right:15px;
+}
+
+.settings-sidebar button{
+
+    width:100%;
+
+    margin-bottom:10px;
+
+    padding:12px;
+
+    border:none;
+
+    background:#f5f5f5;
+
+    border-radius:8px;
+
+    text-align:left;
+}
+
+.settings-sidebar button:hover{
+
+    background:powderblue;
+}
+
+.settings-content{
+
+    flex:1;
+
+    padding-left:20px;
+   
+    min-height:250px;
+}
+
+.settings-tab h3{
+
+    margin-bottom:15px;
+}
+
+.settings-tab input{
+
+    width:100%;
+
+    padding:10px;
+
+    margin-bottom:12px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+}
+
+.settings-tab button{
+
+    padding:10px 15px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:powderblue;
+}
+.switch{
+
+    position:relative;
+
+    display:inline-block;
+
+    width:60px;
+
+    height:32px;
+}
+
+.switch input{
+
+    opacity:0;
+
+    width:0;
+
+    height:0;
+}
+
+.slider{
+
+    position:absolute;
+
+    cursor:pointer;
+
+    top:0;
+
+    left:0;
+
+    right:0;
+
+    bottom:0;
+
+    background:#ccc;
+
+    border-radius:34px;
+
+    transition:.4s;
+}
+
+.slider:before{
+
+    position:absolute;
+
+    content:"";
+
+    height:24px;
+
+    width:24px;
+
+    left:4px;
+
+    bottom:4px;
+
+    background:white;
+
+    border-radius:50%;
+
+    transition:.4s;
+}
+
+input:checked + .slider{
+
+    background:powderblue;
+}
+
+input:checked + .slider:before{
+
+    transform:translateX(28px);
+}
+/* =========================
+DARK MODE
+========================= */
+
+body.dark-mode{
+
+    background:#121212;
+    color:white;
+}
+
+/* =========================
+HEADER
+========================= */
+
+body.dark-mode header{
+
+    background:#1e1e1e;
+    border-bottom:1px solid #333;
+}
+
+/* =========================
+SIDEBAR
+========================= */
+
+body.dark-mode #sidebar{
+
+    background:#1a1a1a;
+    border-right:1px solid #333;
+}
+
+body.dark-mode #sidebar a{
+
+    color:white;
+}
+
+body.dark-mode #sidebar a:hover{
+
+    background:#2c2c2c;
+}
+
+/* =========================
+TABLES
+========================= */
+
+body.dark-mode table{
+
+    background:#1e1e1e;
+}
+
+body.dark-mode th{
+
+    background:#2c2c2c !important;
+    color:white;
+}
+
+body.dark-mode td{
+
+    color:white;
+    border-bottom:1px solid #333;
+}
+
+body.dark-mode tbody tr:hover{
+
+    background:#2d2d2d;
+}
+
+/* =========================
+INCOME PAGE
+========================= */
+
+body.dark-mode .income-card{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+body.dark-mode .income-card h3{
+
+    color:#cccccc;
+}
+
+body.dark-mode .income-card p{
+
+    color:white;
+}
+
+/* =========================
+EXPENSE PAGE
+========================= */
+
+body.dark-mode .expense-card{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+body.dark-mode .expense-card h3{
+
+    color:#cccccc;
+}
+
+body.dark-mode .expense-card p{
+
+    color:white;
+}
+
+/* =========================
+RECORDS SECTION
+========================= */
+
+body.dark-mode .records{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+/* =========================
+BUDGET PAGE
+========================= */
+
+body.dark-mode .insights-card{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+body.dark-mode .insights-card p{
+
+    color:#cccccc;
+}
+
+body.dark-mode .budget-card{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+/* =========================
+POPUPS
+========================= */
+
+body.dark-mode .popup-content{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+body.dark-mode .close-btn{
+
+    color:white;
+}
+
+/* =========================
+PROFILE DROPDOWN
+========================= */
+
+body.dark-mode .profile-dropdown{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+body.dark-mode .profile-dropdown a{
+
+    color:white;
+}
+
+body.dark-mode .profile-dropdown a:hover{
+
+    background:#2d2d2d;
+}
+
+/* =========================
+SETTINGS
+========================= */
+
+body.dark-mode .settings-sidebar{
+
+    border-right:1px solid #333;
+}
+
+body.dark-mode .settings-sidebar button{
+
+    background:#2a2a2a;
+    color:white;
+}
+
+body.dark-mode .settings-sidebar button:hover{
+
+    background:#3a3a3a;
+}
+
+/* =========================
+INPUTS
+========================= */
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea{
+
+    background:#2a2a2a;
+    color:white;
+    border:1px solid #444;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder{
+
+    color:#aaa;
+}
+
+/* =========================
+BUDGET ACTION BUTTONS
+========================= */
+
+body.dark-mode .card-actions button{
+
+    background:#2a2a2a;
+    color:white;
+}
+
+body.dark-mode .card-actions button:hover{
+
+    background:#3a3a3a;
+}
+/* =========================
+DASHBOARD DARK MODE
+========================= */
+
+/* Summary Cards */
+
+body.dark-mode .card{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+body.dark-mode .card h3{
+
+    color:#cccccc;
+}
+
+body.dark-mode .card p{
+
+    color:white;
+}
+
+/* Budget Summary */
+
+body.dark-mode .budget-summary{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+body.dark-mode .budget-summary h2{
+
+    color:white;
+}
+
+body.dark-mode .budget-summary p{
+
+    color:white;
+}
+
+/* Recent Activity */
+
+body.dark-mode .recent{
+
+    background:#1e1e1e;
+    color:white;
+}
+
+/* Welcome Section */
+
+body.dark-mode .welcome-section h1{
+
+    color:white;
+}
+
+body.dark-mode .tagline{
+
+    color:#7fdfff;
+}
+body.dark-mode #menu-btn{
+
+    color:white;
+}
