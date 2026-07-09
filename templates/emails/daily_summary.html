@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Daily Financial Summary</title>
+
+<style>
+
+body{
+
+    margin:0;
+
+    padding:40px;
+
+    background:#F3F4F6;
+
+    font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.email-container{
+
+    max-width:650px;
+
+    margin:auto;
+
+    background:white;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+
+}
+
+.header{
+
+    background:linear-gradient(135deg,#2563EB,#1D4ED8);
+
+    color:white;
+
+    text-align:center;
+
+    padding:35px;
+
+}
+
+.header h1{
+
+    margin:0;
+
+    font-size:28px;
+
+}
+
+.header p{
+
+    margin-top:10px;
+
+    opacity:.9;
+
+}
+
+.content{
+
+    padding:35px;
+
+}
+
+.section-title{
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#1F2937;
+
+    margin-bottom:25px;
+
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
+
+}
+
+.card{
+
+    background:#F8FAFC;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:14px;
+
+    padding:18px;
+
+}
+
+.card h3{
+
+    margin:0;
+
+    color:#6B7280;
+
+    font-size:15px;
+
+}
+
+.value{
+
+    margin-top:10px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    color:#111827;
+
+}
+
+.success{
+
+    color:#10B981;
+
+}
+
+.warning{
+
+    color:#F59E0B;
+
+}
+
+.insight{
+
+    margin-top:30px;
+
+    background:#EFF6FF;
+
+    border-left:5px solid #2563EB;
+
+    border-radius:10px;
+
+    padding:18px;
+
+}
+
+.insight h3{
+
+    margin-top:0;
+
+    color:#1D4ED8;
+
+}
+
+.footer{
+
+    text-align:center;
+
+    padding:30px;
+
+    background:#F9FAFB;
+
+    border-top:1px solid #E5E7EB;
+
+}
+
+.button{
+
+    display:inline-block;
+
+    padding:12px 28px;
+
+    background:#2563EB;
+
+    color:white !important;
+
+    text-decoration:none;
+
+    border-radius:8px;
+
+    font-weight:bold;
+
+    margin-top:15px;
+
+}
+
+.small{
+
+    margin-top:20px;
+
+    color:#9CA3AF;
+
+    font-size:13px;
+
+}
+
+@media(max-width:600px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+body{
+
+padding:15px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="email-container">
+
+<div class="header">
+
+<h1>🌞 Good Morning, {{ user_name }}!</h1>
+
+<p>Your Daily Penny Tracker Summary</p>
+
+</div>
+
+<div class="content">
+
+<div class="section-title">
+
+📊 Financial Snapshot
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>💰 Total Income</h3>
+
+<div class="value">
+
+₹{{ "{:,.2f}".format(summary.total_income) }}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>💸 Total Expense</h3>
+
+<div class="value">
+
+₹{{ "{:,.2f}".format(summary.total_expense) }}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>💵 Savings</h3>
+
+<div class="value success">
+
+₹{{ "{:,.2f}".format(summary.savings) }}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>❤️ Health Score</h3>
+
+<div class="value">
+
+{{ summary.health_score }}/100
+
+</div>
+
+<p>{{ summary.health_status }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>📊 Remaining Budget</h3>
+
+<div class="value">
+
+₹{{ "{:,.2f}".format(summary.remaining_budget) }}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>🏆 Highest Spending</h3>
+
+<div class="value">
+
+{{ summary.top_category }}
+
+</div>
+
+</div>
+
+</div>
+
+<div class="insight">
+
+<h3>💡 Smart Insight</h3>
+
+<p>{{ insight }}</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<p>
+
+Keep tracking every expense.
+
+Small habits create big financial success.
+
+</p>
+
+<a href="http://127.0.0.1:5000/dashboard" class="button">
+
+Open Penny Tracker
+
+</a>
+
+<div class="small">
+
+Penny Tracker • Built with ❤️ for smarter money management
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

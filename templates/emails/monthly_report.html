@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+    margin:0;
+    padding:30px;
+    background:#F8FAFC;
+    font-family:Segoe UI,Arial,sans-serif;
+    color:#334155;
+}
+
+.container{
+    max-width:650px;
+    margin:auto;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.header{
+    background:linear-gradient(135deg,#60A5FA,#93C5FD);
+    color:white;
+    text-align:center;
+    padding:35px;
+}
+
+.header h1{
+    margin:0;
+    font-size:30px;
+}
+
+.header h2{
+    margin:8px 0 0;
+    font-weight:400;
+}
+
+.content{
+    padding:30px;
+}
+
+.card{
+    border:1px solid #E5E7EB;
+    border-left:6px solid #2563EB;
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    margin:0 0 10px;
+    color:#475569;
+    font-size:18px;
+}
+
+.value{
+    font-size:28px;
+    font-weight:bold;
+    color:#111827;
+}
+
+.success{
+    color:#10B981;
+}
+
+.warning{
+    border-left-color:#F59E0B;
+}
+
+.danger{
+    border-left-color:#EF4444;
+}
+
+.health{
+    border-left-color:#8B5CF6;
+}
+
+.insight{
+    background:#FEF9C3;
+    border-left-color:#EAB308;
+}
+
+.badge{
+    background:#DCFCE7;
+    border-left-color:#10B981;
+}
+
+.footer{
+    background:#F8FAFC;
+    padding:20px;
+    text-align:center;
+    color:#64748B;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>📅 Penny Tracker</h1>
+
+<h2>Monthly Financial Report</h2>
+
+<p>{{ summary.month_name }}</p>
+
+</div>
+
+<div class="content">
+
+<p>
+
+Hello <strong>{{ user_name }}</strong>,
+
+</p>
+
+<p>
+
+Here is your financial summary for <strong>{{ summary.month_name }}</strong>.
+
+</p>
+
+<div class="card">
+
+<h3>💰 Total Income</h3>
+
+<div class="value">
+
+₹{{ "{:,.2f}".format(summary.total_income) }}
+
+</div>
+
+</div>
+
+<div class="card danger">
+
+<h3>💸 Total Expense</h3>
+
+<div class="value">
+
+₹{{ "{:,.2f}".format(summary.total_expense) }}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>💵 Savings</h3>
+
+<div class="value success">
+
+₹{{ "{:,.2f}".format(summary.savings) }}
+
+</div>
+
+</div>
+
+<div class="card health">
+
+<h3>❤️ Financial Health</h3>
+
+<div class="value">
+
+{{ summary.health_score }}/100
+
+</div>
+
+<p>
+
+{{ summary.health_status }}
+
+</p>
+
+</div>
+
+<div class="card warning">
+
+<h3>🏆 Highest Spending Category</h3>
+
+<div class="value">
+
+{{ summary.top_category }}
+
+</div>
+
+<p>
+
+₹{{ "{:,.2f}".format(summary.top_category_amount) }}
+
+</p>
+
+</div>
+
+<div class="card insight">
+
+<h3>💡 Smart Insight</h3>
+
+<p>
+
+{{ summary.insight }}
+
+</p>
+
+</div>
+
+<div class="card badge">
+
+<h3>{{ summary.badge.title }}</h3>
+
+<p>
+
+{{ summary.badge.description }}
+
+</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Thank you for using <strong>Penny Tracker</strong> ❤️
+
+<br><br>
+
+See you next month!
+
+</div>
+
+</div>
+
+</body>
+
+</html>

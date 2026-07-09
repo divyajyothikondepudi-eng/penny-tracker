@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Evening Budget Status</title>
+
+<style>
+
+body{
+
+    margin:0;
+
+    padding:40px;
+
+    background:#F3F4F6;
+
+    font-family:Arial,Helvetica,sans-serif;
+
+}
+
+.email-container{
+
+    max-width:650px;
+
+    margin:auto;
+
+    background:white;
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+
+}
+
+.header{
+
+    background:linear-gradient(135deg,indigo,indigo);
+
+    color:white;
+
+    text-align:center;
+
+    padding:35px;
+
+}
+
+.header h1{
+
+    margin:0;
+
+    font-size:28px;
+
+}
+
+.header p{
+
+    margin-top:10px;
+
+    opacity:.9;
+
+}
+
+.content{
+
+    padding:35px;
+
+}
+
+.section{
+
+    margin-bottom:35px;
+
+}
+
+.section h2{
+
+    color:#111827;
+
+    margin-bottom:18px;
+
+}
+
+.item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#F9FAFB;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:10px;
+
+    padding:14px 18px;
+
+    margin-bottom:10px;
+
+}
+
+.category{
+
+    font-weight:bold;
+
+    color:#111827;
+
+}
+
+.warning{
+
+    color:#D97706;
+
+    font-weight:bold;
+
+}
+
+.exceeded{
+
+    color:#DC2626;
+
+    font-weight:bold;
+
+}
+
+.empty{
+
+    background:#ECFDF5;
+
+    border:1px solid #A7F3D0;
+
+    padding:18px;
+
+    border-radius:10px;
+
+    color:#065F46;
+
+}
+
+.tip{
+
+    margin-top:30px;
+
+    background:#EFF6FF;
+
+    border-left:5px solid #2563EB;
+
+    padding:18px;
+
+    border-radius:10px;
+
+}
+
+.footer{
+
+    text-align:center;
+
+    background:#F9FAFB;
+
+    border-top:1px solid #E5E7EB;
+
+    padding:30px;
+
+}
+
+
+.small{
+
+    margin-top:20px;
+
+    color:#9CA3AF;
+
+    font-size:13px;
+
+}
+
+@media(max-width:600px){
+
+.item{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:8px;
+
+}
+
+body{
+
+padding:15px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="email-container">
+
+<div class="header">
+
+<h1>🌙 Good Evening, {{ user_name }}!</h1>
+
+<p>Your Budget Status for Today</p>
+
+</div>
+
+<div class="content">
+
+<div class="section">
+
+<h2>⚠️ Categories Near Budget Limit</h2>
+
+{% if warning_categories %}
+
+{% for item in warning_categories %}
+
+<div class="item">
+
+<div class="category">
+
+{{ item.category }} :
+
+</div>
+
+<div class="warning">
+
+{{ item.usage }}%
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+🎉 Great! No categories are close to their budget limit.
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="section">
+
+<h2>🚨 Categories Over Budget</h2>
+
+{% if exceeded_categories %}
+
+{% for item in exceeded_categories %}
+
+<div class="item">
+
+<div class="category">
+
+{{ item.category }} :
+
+</div>
+
+<div class="exceeded">
+
+{{ item.usage }}%
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+✅ Excellent! No categories have exceeded their budgets.
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="tip">
+
+<h3>💡 Recommendation</h3>
+
+<p>
+
+Review today's spending and focus on reducing expenses in exceeded categories to stay financially healthy.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<p>
+
+Thank you for using Penny Tracker.
+
+Small financial habits lead to big achievements.
+
+</p>
+
+<div class="small">
+
+Penny Tracker • Smart Budget Monitoring
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
