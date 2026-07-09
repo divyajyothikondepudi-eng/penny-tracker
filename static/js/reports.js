@@ -113,3 +113,271 @@ if (trendCanvas) {
     });
 
 }
+// =====================================
+
+// FILTER MODAL
+
+// =====================================
+
+
+
+const filterModal = document.getElementById("filterModal");
+
+
+
+function openFilterModal(){
+
+
+
+    filterModal.style.display = "flex";
+
+
+
+}
+
+
+
+function closeFilterModal(){
+
+
+
+    filterModal.style.display = "none";
+
+
+
+}
+
+
+
+// Close when clicking outside
+
+
+
+window.onclick = function(event){
+
+
+
+    if(event.target === filterModal){
+
+
+
+        closeFilterModal();
+
+
+
+    }
+
+
+
+}
+
+// =====================================
+
+// FILTER PANELS
+
+// =====================================
+
+
+
+const options = document.querySelectorAll(".filter-option");
+
+function showFilter(button,type){
+
+    document.getElementById("dayFilter").style.display="none";
+    document.getElementById("monthFilter").style.display="none";
+    document.getElementById("yearFilter").style.display="none";
+    document.getElementById("customFilter").style.display="none";
+
+    options.forEach(btn=>btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    if(type==="day"){
+
+        document.getElementById("dayFilter").style.display="block";
+
+    }
+
+    else if(type==="month"){
+
+        document.getElementById("monthFilter").style.display="block";
+
+    }
+
+    else if(type==="year"){
+
+        document.getElementById("yearFilter").style.display="block";
+
+    }
+
+    else{
+
+        document.getElementById("customFilter").style.display="block";
+
+    }
+
+}
+
+// =====================================
+
+// YEAR DROPDOWNS
+
+// =====================================
+
+
+
+const currentYear = new Date().getFullYear();
+
+
+
+const yearPicker = document.getElementById("yearPicker");
+
+
+// Temporary starting year
+
+// Later Flask will send member_since
+
+
+
+const memberSince = 2024;
+
+
+
+for(let year=currentYear; year>=memberSince; year--){
+
+
+
+    const option1=document.createElement("option");
+
+
+
+    option1.value=year;
+
+
+
+    option1.textContent=year;
+
+
+
+    yearPicker.appendChild(option1);
+
+
+
+
+
+}
+
+// =====================================
+
+// APPLY FILTER
+
+// =====================================
+
+
+function applyFilter(){
+
+    let url = "/reports?";
+
+    const day = document.getElementById("dayPicker").value;
+
+    const month = document.getElementById("monthPicker").value;
+
+    const year = document.getElementById("yearPicker").value;
+
+    const start = document.getElementById("startDate").value;
+
+    const end = document.getElementById("endDate").value;
+
+
+    // Custom Range
+
+    if(start && end){
+
+        url += `start=${start}&end=${end}`;
+
+    }
+
+    // Day
+
+    else if(day){
+
+        url += `day=${day}`;
+
+    }
+
+    // Month
+
+    // Month
+    else if(month){
+
+        url += `month=${month}`;
+
+        if(year){
+
+            url += `&year=${year}`;
+
+    }
+
+}
+
+    // Year
+
+    else if(year){
+
+        url += `year=${year}`;
+
+    }
+
+    window.location.href = url;
+
+}
+/* =========================
+   DOWNLOAD DROPDOWN
+========================= */
+
+function toggleDownloadMenu() {
+
+    const menu = document.getElementById("downloadMenu");
+
+    if (menu.style.display === "block") {
+
+        menu.style.display = "none";
+
+    } else {
+
+        menu.style.display = "block";
+
+    }
+
+}
+/* =========================
+   CLOSE DOWNLOAD MENU
+========================= */
+
+window.addEventListener("click", function (event) {
+
+    const dropdown = document.querySelector(".download-dropdown");
+
+    const menu = document.getElementById("downloadMenu");
+
+    if (!dropdown.contains(event.target)) {
+
+        menu.style.display = "none";
+
+    }
+
+});
+/* =========================
+   DOWNLOAD EXCEL
+========================= */
+function downloadExcel(){
+
+    window.location.href = "/download/excel" + window.location.search;
+
+}
+
+function downloadPDF(){
+
+    window.location.href = "/download/pdf" + window.location.search;
+
+}

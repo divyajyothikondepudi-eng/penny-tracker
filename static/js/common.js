@@ -75,50 +75,34 @@ function showSettingsTab(tab){
         tab + "Tab"
     ).style.display = "block";
 }
-const darkToggle =
-document.getElementById(
-    "darkModeToggle"
-);
+
+const darkToggle = document.getElementById("darkModeToggle");
 
 if(darkToggle){
 
-    // Load saved theme
+    darkToggle.checked =
+        localStorage.getItem("theme")==="dark";
 
-    if(localStorage.getItem("theme")
-       === "dark"){
+    darkToggle.addEventListener("change",function(){
 
-        document.body.classList.add(
-            "dark-mode"
-        );
+        if(this.checked){
 
-        darkToggle.checked = true;
-    }
+            document.body.classList.add("dark-mode");
 
-    darkToggle.addEventListener(
-        "change",
-        function(){
+            localStorage.setItem("theme","dark");
 
-            document.body.classList.toggle(
-                "dark-mode"
-            );
-
-            if(this.checked){
-
-                localStorage.setItem(
-                    "theme",
-                    "dark"
-                );
-            }
-
-            else{
-
-                localStorage.setItem(
-                    "theme",
-                    "light"
-                );
-            }
         }
-    );
+
+        else{
+
+            document.body.classList.remove("dark-mode");
+
+            localStorage.setItem("theme","light");
+
+        }
+
+    });
+
 }
 const profileImageInput =
 document.getElementById(
@@ -141,3 +125,14 @@ if(profileImageInput){
     );
 }
 
+function openPhotoMenu(){
+
+    document.getElementById("photoMenuPopup").style.display="flex";
+
+}
+
+function closePhotoMenu(){
+
+    document.getElementById("photoMenuPopup").style.display="none";
+
+}

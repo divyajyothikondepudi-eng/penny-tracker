@@ -6,11 +6,12 @@
     <title>Expense</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/filter.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/expense.css') }}">
 
 </head>
 
-<body>
+<body data-member-since="{{ member_since }}">
 
 {% include 'components/header.html' %}
 {% include 'components/sidebar.html' %}
@@ -25,6 +26,7 @@
         <div class="icon">💸</div>
 
         <h3>Total Expense</h3>
+        <small>{{ current_filter }}</small>
 
         <p>
             ₹{{ "{:,.0f}".format(total_expense).replace(",", "X").replace("X", ",") }}
@@ -73,6 +75,205 @@
 
     </div>
 
+    <!-- =========================
+     FILTER MODAL
+========================= -->
+
+<div id="filterModal" class="filter-modal">
+
+    <div class="filter-content">
+
+        <span
+            class="close-filter"
+            onclick="closeFilterModal()">
+
+            &times;
+
+        </span>
+
+        <h2>Filter Expense</h2>
+
+        <div class="filter-layout">
+
+            <!-- LEFT -->
+
+            <div class="filter-sidebar">
+
+                <button
+                 type="button"
+                    class="filter-option active"
+                    onclick="showFilter(this,'day')">
+
+                    Day
+
+                </button>
+
+                <button
+                 type="button"
+                    class="filter-option"
+                    onclick="showFilter(this,'month')">
+
+                    Month
+
+                </button>
+
+                <button
+                 type="button"
+                    class="filter-option"
+                    onclick="showFilter(this,'year')">
+
+                    Year
+
+                </button>
+
+                <button
+                 type="button"
+                    class="filter-option"
+                    onclick="showFilter(this,'custom')">
+
+                    Custom Range
+
+                </button>
+
+                <button
+                 type="button"
+                    class="filter-option"
+                    onclick="showFilter(this,'extra')">
+
+                    Category
+
+                </button>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="filter-body">
+
+                <!-- DAY -->
+
+                <div id="dayFilter">
+
+                    <label>Select Date</label>
+
+                    <input type="date" id="dayPicker">
+
+                </div>
+
+                <!-- MONTH -->
+
+                <div
+                    id="monthFilter"
+                    style="display:none;">
+
+                    <label>Select Month</label>
+
+                    <select id="monthPicker">
+
+                        <option value="">Select Month</option>
+
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+
+                    </select>
+
+                </div>
+
+                <!-- YEAR -->
+
+                <div
+                    id="yearFilter"
+                    style="display:none;">
+
+                    <label>Select Year</label>
+
+                    <select id="yearPicker">
+
+                    </select>
+
+                </div>
+
+                <!-- CUSTOM -->
+
+                <div
+                    id="customFilter"
+                    style="display:none;">
+
+                    <label>From</label>
+
+                    <input
+                        type="date"
+                        id="startDate">
+
+                    <label>To</label>
+
+                    <input
+                        type="date"
+                        id="endDate">
+
+                </div>
+
+                <!-- CATEGORY -->
+
+                <div
+                    id="extraFilter"
+                    style="display:none;">
+
+                    <label>Category</label>
+
+                    <select id="extraPicker">
+
+                        <option value="">All Categories</option>
+
+                        <option value="Food">🍔 Food</option>
+
+                        <option value="Transport">🚌 Transport</option>
+
+                        <option value="Shopping">🛍️ Shopping</option>
+
+                        <option value="Bills">💡 Bills</option>
+
+                        <option value="Entertainment">🎬 Entertainment</option>
+
+                        <option value="Health">🏥 Health</option>
+
+                        <option value="Education">📚 Education</option>
+
+                        <option value="Travel">✈️ Travel</option>
+
+                        <option value="Other">📦 Other</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+         type="button"
+            id="applyFilterBtn"
+            class="apply-filter-btn">
+
+            Apply
+
+        </button>
+
+    </div>
+
+</div>
+
     <!-- DELETE POPUP -->
     <div id="deletePopup" class="popup">
 
@@ -96,7 +297,19 @@
 <!-- ================= TABLE ================= -->
 <div class="records">
 
-    <h2>Recent Expense Records</h2>
+    <div class="records-header">
+
+       <h2>Recent Expense Records</h2>
+
+     <button
+       class="filter-btn"
+      onclick="openFilterModal()">
+
+       🔍 Filter
+
+      </button>
+
+      </div>
 
     {% if expense_records|length == 0 %}
 
@@ -225,6 +438,7 @@
     {% endif %}
 
 </div>
+<script src="{{ url_for('static', filename='js/filter.js') }}"></script>
 <script src="{{ url_for('static', filename='js/common.js') }}"></script>
 <script src="{{ url_for('static', filename='js/expense.js') }}"></script>
 

@@ -26,21 +26,19 @@
 
     <div class="insights-card">
 
-        <div class="icon">💡</div>
+    <div class="icon">
+        💡
+    </div>
+
+    <div class="insight-content">
 
         <h3>Budget Insights</h3>
 
-        {% if budget_records|length == 0 %}
-
-            <p>Create a budget to start tracking your spending.</p>
-
-        {% else %}
-
-            <p>Monitor your budgets regularly and avoid overspending.</p>
-
-        {% endif %}
+        <p>{{ budget_insight }}</p>
 
     </div>
+
+</div>
 
     <!-- ADD BUDGET BUTTON -->
 

@@ -27,3 +27,18 @@ function closeRegister() {
 
     document.getElementById("overlay").style.display = "none";
 }
+function showToast(message,type="info"){
+
+    const toast=document.getElementById("toast");
+
+    toast.className="toast "+type;
+
+    toast.textContent=message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+        toast.classList.remove("show");
+    },3000);
+
+}

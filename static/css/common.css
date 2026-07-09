@@ -288,8 +288,14 @@ PROFILE DROPDOWN
     text-align:center;
 
     margin:12px 0;
-}
 
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
 .profile-dropdown hr{
 
     margin:10px 0;
@@ -370,9 +376,9 @@ PROFILE POPUP
 
 .profile-card{
 
-    width:400px;
+    width:420px;
 
-    text-align:center;
+    text-align:left;
 }
 
 .profile-image{
@@ -420,9 +426,9 @@ PROFILE POPUP
 
     position:absolute;
 
-    bottom:0;
+    bottom:2px;
 
-    right:0;
+    right:2px;
 
     width:30px;
 
@@ -442,28 +448,162 @@ PROFILE POPUP
 
     cursor:pointer;
 }
+/* =========================
+EDIT PROFILE
+========================= */
 
-.member-since{
+.profile-title{
 
-    margin:20px 0;
+    text-align:left;
+
+    margin-bottom:20px;
+
+    color:#1E293B;
 }
 
-.change-password-btn{
+.profile-card form{
+
+    display:flex;
+
+    flex-direction:column;
+}
+
+.profile-card label{
+
+    margin-top:12px;
+
+    margin-bottom:6px;
+
+    font-weight:600;
+
+    color:#334155;
+
+    font-size:14px;
+}
+
+.profile-card input{
 
     width:100%;
 
     padding:12px;
 
+    border:1px solid #CBD5E1;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:.3s;
+}
+
+.profile-card input:focus{
+
+    border-color:#2563EB;
+}
+
+.profile-card input[readonly]{
+
+    background:#F8FAFC;
+
+    color:#64748B;
+
+    cursor:not-allowed;
+}
+
+.save-profile-btn{
+
+    margin-top:25px;
+
+    padding:12px;
+
     border:none;
 
-    border-radius:8px;
+    border-radius:10px;
 
     background:powderblue;
 
-    cursor:pointer;
+    color:white;
+
+    font-size:15px;
 
     font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
 }
+
+.save-profile-btn:hover{
+
+    background:#1850eb;
+}
+.member-since{
+
+    margin:20px 0;
+}
+
+
+/* =========================
+PHOTO MENU
+========================= */
+
+.photo-menu-card{
+
+    width:300px;
+
+    text-align:center;
+}
+
+.photo-menu-card h3{
+
+    margin-bottom:20px;
+
+    color:#1E293B;
+}
+
+.photo-menu-btn{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#457ef9;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.photo-menu-btn:hover{
+
+    background:#1D4ED8;
+}
+
+.remove-photo-btn{
+
+    background:#f75252;
+}
+
+.remove-photo-btn:hover{
+
+    background:#DC2626;
+}
+
+
 /* =========================
 SETTINGS POPUP
 ========================= */
@@ -619,6 +759,60 @@ input:checked + .slider{
 input:checked + .slider:before{
 
     transform:translateX(28px);
+}
+
+/* =========================
+NOTIFICATIONS
+========================= */
+
+.notification-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:22px 0;
+}
+
+.notification-item span{
+
+    font-size:15px;
+
+    font-weight:500;
+
+    color:#334155;
+}
+
+.notification-save-btn{
+
+    width:100%;
+
+    margin-top:30px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563EB;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.notification-save-btn:hover{
+
+    background:#1D4ED8;
 }
 /* =========================
 DARK MODE
@@ -907,4 +1101,221 @@ body.dark-mode .tagline{
 body.dark-mode #menu-btn{
 
     color:white;
+}
+/* =========================
+REPORT PAGE
+========================= */
+
+body.dark-mode .reports-header{
+
+    color:white;
+
+}
+
+body.dark-mode .reports-header h1{
+
+    color:white;
+
+}
+
+body.dark-mode .reports-header p{
+
+    color:#CBD5E1;
+
+}
+
+/* Report Cards */
+
+body.dark-mode .report-card{
+
+    background:#1E1E1E;
+
+    color:white;
+
+    border:1px solid #333;
+
+}
+
+body.dark-mode .report-card h3{
+
+    color:#CBD5E1;
+
+}
+
+body.dark-mode .report-card p{
+
+    color:white;
+
+}
+
+/* Financial Health */
+
+body.dark-mode .health-card{
+
+    background:#1E1E1E;
+
+    color:white;
+
+    border:1px solid #333;
+
+}
+
+body.dark-mode .health-card h2{
+
+    color:white;
+
+}
+
+body.dark-mode .health-score{
+
+    color:white;
+
+}
+
+body.dark-mode .health-message{
+
+    color:#CBD5E1;
+
+}
+
+/* Spending Profile */
+
+body.dark-mode .spending-profile{
+
+    background:#1E1E1E;
+
+    color:white;
+
+    border:1px solid #333;
+
+}
+
+body.dark-mode .spending-profile h2,
+
+body.dark-mode .spending-profile h3{
+
+    color:white;
+
+}
+
+body.dark-mode .profile-label,
+
+body.dark-mode .category-amount{
+
+    color:#CBD5E1;
+
+}
+
+/* Charts */
+
+body.dark-mode .graph-placeholder,
+
+body.dark-mode .pie-placeholder{
+
+    background:#1E1E1E;
+
+    border:1px solid #333;
+
+}
+
+body.dark-mode .graph-placeholder h2,
+
+body.dark-mode .pie-placeholder h2{
+
+    color:white;
+
+}
+
+/* Filter Popup */
+
+body.dark-mode .filter-content{
+
+    background:#1E1E1E;
+
+    color:white;
+
+}
+
+body.dark-mode .filter-sidebar{
+
+    border-right:1px solid #333;
+
+}
+
+body.dark-mode .filter-option{
+
+    background:#2A2A2A;
+
+    color:white;
+
+}
+
+body.dark-mode .filter-option:hover{
+
+    background:#3A3A3A;
+
+}
+
+body.dark-mode .filter-option.active{
+
+    background:#2563EB;
+
+    color:white;
+
+}
+
+body.dark-mode .filter-body label{
+
+    color:white;
+
+}
+
+/* Download Menu */
+
+body.dark-mode .download-menu{
+
+    background:#1E1E1E;
+
+    border:1px solid #333;
+
+}
+
+body.dark-mode .download-menu a{
+
+    color:white;
+
+}
+
+body.dark-mode .download-menu a:hover{
+
+    background:#2C2C2C;
+
+}
+/* =========================
+SMOOTH THEME TRANSITION
+========================= */
+
+body,
+.card,
+.report-card,
+.health-card,
+.spending-profile,
+.graph-placeholder,
+.pie-placeholder,
+.popup-content,
+.profile-dropdown,
+.download-menu,
+input,
+select,
+textarea,
+button,
+table,
+th,
+td{
+
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+
 }

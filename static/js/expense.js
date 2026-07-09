@@ -50,3 +50,77 @@ function toggleViewMore(){
     let div = document.getElementById("moreRecords");
     div.style.display = (div.style.display === "block") ? "none" : "block";
 }
+
+
+document.getElementById("applyFilterBtn")
+    .addEventListener("click", applyExpenseFilter);
+
+// =====================================
+// APPLY EXPENSE FILTER
+// =====================================
+
+function applyExpenseFilter(){
+
+    let params = new URLSearchParams();
+
+    const day = document.getElementById("dayPicker").value;
+
+    const month = document.getElementById("monthPicker").value;
+
+    const year = document.getElementById("yearPicker").value;
+
+    const start = document.getElementById("startDate").value;
+
+    const end = document.getElementById("endDate").value;
+
+    const category = document.getElementById("extraPicker").value;
+
+    // ----------------------------
+    // Date Filters
+    // ----------------------------
+
+    if(start && end){
+
+        params.append("start", start);
+        params.append("end", end);
+
+    }
+
+    else if(day){
+
+        params.append("day", day);
+
+    }
+
+    else if(month){
+
+        params.append("month", month);
+
+        if(year){
+
+            params.append("year", year);
+
+        }
+
+    }
+
+    else if(year){
+
+        params.append("year", year);
+
+    }
+
+    // ----------------------------
+    // Category
+    // ----------------------------
+
+    if(category){
+
+        params.append("category", category);
+
+    }
+
+    window.location.href =
+        "/expense?" + params.toString();
+
+}

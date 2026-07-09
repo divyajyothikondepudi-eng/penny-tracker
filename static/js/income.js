@@ -72,3 +72,76 @@ function toggleViewMore(){
         div.style.display = "none";
     }
 }
+
+
+document.getElementById("applyFilterBtn")
+    .addEventListener("click", applyIncomeFilter);
+// =====================================
+// APPLY INCOME FILTER
+// =====================================
+
+function applyIncomeFilter(){
+
+    let params = new URLSearchParams();
+
+    const day = document.getElementById("dayPicker").value;
+
+    const month = document.getElementById("monthPicker").value;
+
+    const year = document.getElementById("yearPicker").value;
+
+    const start = document.getElementById("startDate").value;
+
+    const end = document.getElementById("endDate").value;
+
+    const source = document.getElementById("extraPicker").value;
+
+    // ----------------------------
+    // Date Filters
+    // ----------------------------
+
+    if(start && end){
+
+        params.append("start", start);
+        params.append("end", end);
+
+    }
+
+    else if(day){
+
+        params.append("day", day);
+
+    }
+
+    else if(month){
+
+        params.append("month", month);
+
+        if(year){
+
+            params.append("year", year);
+
+        }
+
+    }
+
+    else if(year){
+
+        params.append("year", year);
+
+    }
+
+    // ----------------------------
+    // Source
+    // ----------------------------
+
+    if(source){
+
+        params.append("source", source);
+
+    }
+
+    window.location.href =
+        "/income?" + params.toString();
+
+}

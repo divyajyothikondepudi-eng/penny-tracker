@@ -104,12 +104,25 @@ PennyTracker gives you clear insights to spend wisely and save for your future.
         </button>
 
     </form>
+   
 
 </div>
 </section>
 
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 <div id="overlay"></div>
+<div id="toast" class="toast"></div>
+{% if toast_message %}
+<script>
+window.onload = function () {
+    showToast(
+        "{{ toast_message }}",
+        "{{ toast_type }}"
+    );
+};
+</script>
+{% endif %}
+
 </body>
 
 </html>

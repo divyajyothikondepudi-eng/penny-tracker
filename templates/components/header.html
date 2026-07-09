@@ -1,4 +1,9 @@
 <head>
+    <script>
+   if(localStorage.getItem("theme")==="dark"){
+    document.write('<style>body{visibility:hidden;background:#121212;}</style>');
+   }
+   </script>
     <style>
 :root{
     --avatar-color: {{ avatar_color }};
@@ -85,6 +90,17 @@
 </header>
 <body>
     <!-- PROFILE POPUP -->
+<script>
+
+if(localStorage.getItem("theme")==="dark"){
+
+    document.body.classList.add("dark-mode");
+
+}
+
+document.body.style.visibility="visible";
+
+</script>
 
 <div id="profilePopup" class="popup">
 
@@ -94,6 +110,11 @@
               onclick="closeProfilePopup()">
             &times;
         </span>
+        <h2 class="profile-title">
+
+    Edit Profile
+
+    </h2>
 
         <div class="profile-image">
 
@@ -123,30 +144,112 @@
                hidden>
 
         <div class="camera-icon"
-             onclick="document.getElementById('profileImageInput').click()">
+     onclick="openPhotoMenu()">
 
-            📷
+    📷
 
-        </div>
+    </div>
 
     </form>
 
 </div>
 
-        <h2>{{ user_name }}</h2>
+    <form
+      action="/update_profile"
+      method="POST">
 
-        <p>{{ user_email }}</p>
+    <label>
 
-        <div class="member-since">
+        Full Name
 
-            <h4>Member Since</h4>
+    </label>
 
-            <p>{{ user_created_at }}</p>
+    <input
+        type="text"
+        name="name"
+        value="{{ user_name }}"
+        required>
 
-        </div>
+    <label>
+
+        Email Address
+
+    </label>
+
+    <input
+        type="email"
+        value="{{ user_email }}"
+        readonly>
+
+    <label>
+
+        Member Since
+
+    </label>
+
+        <input
+        type="text"
+        value="{{ user_created_at }}"
+        readonly>
+
+        <button
+        type="submit"
+        class="save-profile-btn">
+
+        Save Changes
+
+        </button>
+
+    </form>
 
         <hr>
 
+
+    </div>
+
+</div>
+
+<!-- PROFILE PHOTO MENU -->
+
+<div id="photoMenuPopup" class="popup">
+
+    <div class="popup-content photo-menu-card">
+
+        <span
+            class="close-btn"
+            onclick="closePhotoMenu()">
+
+            &times;
+
+        </span>
+
+        <h3>Profile Photo</h3>
+
+        <button
+            class="photo-menu-btn"
+            onclick="document.getElementById('profileImageInput').click(); closePhotoMenu();">
+
+            📤 Upload New Photo
+
+        </button>
+
+        {% if user_profile_image %}
+
+        <form
+            action="/remove_profile_image"
+            method="POST">
+
+            <button
+                type="submit"
+                class="photo-menu-btn remove-photo-btn">
+
+                🗑 Remove Photo
+
+            </button>
+
+        </form>
+
+        {% endif %}
 
     </div>
 
@@ -187,13 +290,75 @@
                 <!-- Notifications -->
 
                 <div id="notificationsTab"
-                     class="settings-tab">
+                 class="settings-tab">
 
-                    <h3>🔔 Notifications</h3>
+                <h3>🔔 Notifications</h3>
 
-                    <p>Coming Soon</p>
+               <p class="setting-desc">
+               Choose which emails you'd like to receive.
+               </p>
 
-                </div>
+        <form action="/save_notifications"
+          method="POST">
+
+        <div class="notification-item">
+
+            <span>Daily Budget Reminder</span>
+
+            <label class="switch">
+
+                <input type="checkbox"
+                name="daily_budget_email"
+                {% if daily_budget_email %}checked{% endif %}>
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="notification-item">
+
+            <span>Evening Budget Report</span>
+
+            <label class="switch">
+
+                <input type="checkbox"
+                name="evening_budget_email"
+                {% if evening_budget_email %}checked{% endif %}>
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="notification-item">
+
+            <span>Monthly Financial Report</span>
+
+            <label class="switch">
+
+                <input type="checkbox"
+                name="monthly_report_email"
+                {% if monthly_report_email %}checked{% endif %}>
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <button type="submit"
+                class="notification-save-btn">
+
+            Save Preferences
+
+        </button>
+
+        </form>
+
+        </div>
 
                 <!-- Appearance -->
 

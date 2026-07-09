@@ -22,7 +22,214 @@
 
 <div id="content">
 
-<h1>Financial Analytics</h1>
+<!-- =========================
+     PAGE HEADER
+========================== -->
+
+<div class="reports-header">
+
+    <div>
+
+        <h1>Financial Analytics</h1>
+
+        <p id="currentFilter">
+
+            
+
+            {{ current_filter }}
+
+        </p>
+
+    </div>
+
+    <div class="header-actions">
+
+    <!-- Filter Button -->
+
+    <button
+        class="filter-btn"
+        onclick="openFilterModal()">
+
+        🔍 Filter
+
+    </button>
+
+    <!-- Download Dropdown -->
+
+    <div class="download-dropdown">
+
+    <button
+        class="download-btn"
+        onclick="event.stopPropagation(); toggleDownloadMenu();">
+
+        ⬇ Download
+
+        <span class="dropdown-arrow">▼</span>
+
+    </button>
+
+    <div
+        id="downloadMenu"
+        class="download-menu">
+
+        <a href="#" onclick="downloadExcel()">
+
+            📗 Excel
+
+        </a>
+
+        <a href="#" onclick="downloadPDF()">
+
+            📕 PDF
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+<!-- =========================
+     FILTER MODAL
+========================== -->
+
+<div id="filterModal" class="filter-modal">
+
+    <div class="filter-content">
+
+        <span
+            class="close-filter"
+            onclick="closeFilterModal()">
+
+            &times;
+
+        </span>
+
+        <h2>Filter</h2>
+
+        <div class="filter-layout">
+
+            <!-- LEFT PANEL -->
+
+            <div class="filter-sidebar">
+
+                <button
+                 class="filter-option active"
+                 onclick="showFilter(this,'day')">
+                    Day
+
+                </button>
+
+                <button
+                    class="filter-option"
+                    onclick="showFilter(this,'month')">
+
+                    Month
+
+                </button>
+
+                <button
+                    class="filter-option"
+                    onclick="showFilter(this,'year')">
+
+                    Year
+
+                </button>
+
+                <button
+                    class="filter-option"
+                    onclick="showFilter(this,'custom')">
+
+                    Custom Range
+
+                </button>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+
+            <div class="filter-body">
+
+                <!-- DAY -->
+
+                <div id="dayFilter">
+
+                    <label>Select Date</label>
+
+                    <input type="date" id="dayPicker">
+
+                </div>
+
+                <!-- MONTH -->
+
+                <!-- MONTH -->
+
+<div id="monthFilter" style="display:none;">
+
+    <label>Select Month</label>
+
+    <select id="monthPicker">
+
+        <option value="">Select Month</option>
+
+        <option value="1">January</option>
+        <option value="2">February</option>
+        <option value="3">March</option>
+        <option value="4">April</option>
+        <option value="5">May</option>
+        <option value="6">June</option>
+        <option value="7">July</option>
+        <option value="8">August</option>
+        <option value="9">September</option>
+        <option value="10">October</option>
+        <option value="11">November</option>
+        <option value="12">December</option>
+
+    </select>
+
+</div>    <!-- YEAR -->
+
+                <div id="yearFilter" style="display:none;">
+
+                    <label>Select Year</label>
+
+                    <select id="yearPicker">
+
+                    </select>
+
+                </div>
+
+                <!-- CUSTOM -->
+
+                <div id="customFilter" style="display:none;">
+
+                    <label>From</label>
+
+                    <input type="date" id="startDate">
+
+                    <label>To</label>
+
+                    <input type="date" id="endDate">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            class="apply-filter-btn"
+            onclick="applyFilter()">
+
+            Apply
+
+        </button>
+
+    </div>
+
+</div>
 
 <!-- =========================
      FINANCIAL HEALTH SCORE
@@ -197,8 +404,4 @@ const expenseValues = JSON.parse('{{ expense_values|tojson|safe }}');
 <script src="{{ url_for('static', filename='js/common.js') }}"></script>
 
 </body>
-</html>
-
-</body>
-
 </html>
