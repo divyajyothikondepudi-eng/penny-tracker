@@ -321,35 +321,41 @@
 
             <tr>
 
-                <td>{{ row[3] }}</td>
+                <td>{{ row["date"] }}</td>
 
                 <!-- SOURCE ICONS -->
                 <td>
-                    {% if row[2] == 'Salary' %}
+                    {% if row["source"] == 'Salary' %}
                         💼 Salary
-                    {% elif row[2] == 'Freelancing' %}
+                    {% elif row["source"] == 'Freelancing' %}
                         💻 Freelancing
-                    {% elif row[2] == 'Business' %}
+                    {% elif row["source"] == 'Business' %}
                         🏢 Business
-                    {% elif row[2] == 'Investment' %}
+                    {% elif row["source"] == 'Investment' %}
                         📈 Investment
-                    {% elif row[2] == 'Gift' %}
+                    {% elif row["source"] == 'Gift' %}
                         🎁 Gift
                     {% else %}
                         📦 Other
                     {% endif %}
                 </td>
 
-                <td>₹{{ row[1] }}</td>
+                <td>₹{{ row["amount"] }}</td>
 
                 <td>
-                    <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
-                        ✏️
-                    </button>
+                    <button onclick="openEditPopup(
+                     '{{ row.id }}',
+                    '{{ row.amount }}',
+                    '{{ row.source }}',
+                    '{{ row.date }}',
+                    '{{ row.description }}'
+                    )">
+                    ✏️
+                   </button>
                 </td>
 
                 <td>
-                    <button onclick="openDeletePopup('{{ row[0] }}')">🗑️</button>
+                    <button onclick="openDeletePopup('{{ row.id }}')">🗑️</button>
                 </td>
 
             </tr>
@@ -375,34 +381,38 @@
 
                     <tr>
 
-                        <td>{{ row[3] }}</td>
+                        <td>{{ row["date"] }}</td>
 
                         <td>
-                            {% if row[2] == 'Salary' %}
+                            {% if row["source"] == 'Salary' %}
                                 💼 Salary
-                            {% elif row[2] == 'Freelancing' %}
+                            {% elif row["source"] == 'Freelancing' %}
                                 💻 Freelancing
-                            {% elif row[2] == 'Business' %}
+                            {% elif row["source"] == 'Business' %}
                                 🏢 Business
-                            {% elif row[2] == 'Investment' %}
+                            {% elif row["source"] == 'Investment' %}
                                 📈 Investment
-                            {% elif row[2] == 'Gift' %}
+                            {% elif row["source"] == 'Gift' %}
                                 🎁 Gift
                             {% else %}
                                 📦 Other
                             {% endif %}
                         </td>
 
-                        <td>₹{{ row[1] }}</td>
+                        <td>₹{{ row["amount"] }}</td>
 
                         <td>
-                            <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
+                            <button onclick="openEditPopup('{{ row.id }}',
+                        '{{ row.amount }}',
+                        '{{ row.source }}',
+                        '{{ row.date }}',
+                        '{{ row.description }}')">
                                 ✏️
                             </button>
                         </td>
 
                         <td>
-                            <button onclick="openDeletePopup('{{ row[0] }}')">🗑️</button>
+                            <button onclick="openDeletePopup('{{ row,id }}')">🗑️</button>
                         </td>
 
                     </tr>

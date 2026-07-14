@@ -6,8 +6,8 @@ header{
 }
 
 header img{
-    width:120px;
-    height:80px;
+    width:150px;
+    height:90px;
     float:left;
     margin-left:20px;
     margin-top:10px;
@@ -36,8 +36,34 @@ pre{
 button{
     margin-left:20px;
     width:200px;
-    height:40px;
+    height:45px;
     cursor:pointer;
+
+    background:powderblue;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:all 0.3s ease;
+
+    box-shadow:0 4px 12px rgba(37,99,235,0.25);
+}
+
+button:hover{
+    background:#1D4ED8;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 24px rgba(37,99,235,0.35);
+}
+
+button:active{
+    transform:translateY(-1px);
+
+    box-shadow:0 4px 12px rgba(37,99,235,0.25);
 }
 .popup{
     display:none;
@@ -132,4 +158,14 @@ button{
 
 .toast.info{
     background:#2563eb;
+}
+.password-strength{
+
+    margin-top:8px;
+
+    margin-bottom:10px;
+
+    font-size:14px;
+
+    font-weight:600;
 }

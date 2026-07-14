@@ -332,39 +332,43 @@
 
         <tr>
 
-            <td>{{ row[3] }}</td>
+            <td>{{ row["date"] }}</td>
 
             <!-- CATEGORY WITH ICONS -->
             <td>
-                {% if row[2] == 'Food' %}
+                {% if row["category"] == 'Food' %}
                     🍔 Food
-                {% elif row[2] == 'Travel' %}
+                {% elif row["category"] == 'Travel' %}
                     🚗 Travel
-                {% elif row[2] == 'Shopping' %}
+                {% elif row["category"] == 'Shopping' %}
                     🛍️ Shopping
-                {% elif row[2] == 'Rent' %}
+                {% elif row["category"] == 'Rent' %}
                     🏠 Rent
-                {% elif row[2] == 'Bills' %}
+                {% elif row["category"]  == 'Bills' %}
                     💡 Bills
-                {% elif row[2] == 'Health' %}
+                {% elif row["category"]  == 'Health' %}
                     🏥 Health
-                {% elif row[2] == 'Education' %}
+                {% elif row["category"] == 'Education' %}
                     📚 Education
                 {% else %}
                     📦 Other
                 {% endif %}
             </td>
 
-            <td>₹{{ row[1] }}</td>
+            <td>₹{{ row["amount"] }}</td>
 
             <td>
-                <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
+                <button onclick="openEditPopup('{{ row.id }}',
+                  '{{ row.amount }}',
+                    '{{ row.category }}',
+                    '{{ row.date }}',
+                    '{{ row.description }}')">
                     ✏️
                 </button>
             </td>
 
             <td>
-                <button onclick="openDeletePopup('{{ row[0] }}')">
+                <button onclick="openDeletePopup('{{ row.id }}')">
                     🗑️
                 </button>
             </td>
@@ -393,36 +397,40 @@
 
                 <tr>
 
-                    <td>{{ row[3] }}</td>
+                    <td>{{ row["date"] }}</td>
 
                     <td>
-                        {% if row[2] == 'Food' %}
+                        {% if row["category"] == 'Food' %}
                             🍔 Food
-                        {% elif row[2] == 'Travel' %}
+                        {% elif row["category"] == 'Travel' %}
                             🚗 Travel
-                        {% elif row[2] == 'Shopping' %}
+                        {% elif row["category"]== 'Shopping' %}
                             🛍️ Shopping
-                        {% elif row[2] == 'Rent' %}
+                        {% elif row["category"] == 'Rent' %}
                             🏠 Rent
-                        {% elif row[2] == 'Bills' %}
+                        {% elif row["category"]== 'Bills' %}
                             💡 Bills
-                        {% elif row[2] == 'Health' %}
+                        {% elif row["category"] == 'Health' %}
                             🏥 Health
                         {% else %}
                             📦 Other
                         {% endif %}
                     </td>
 
-                    <td>₹{{ row[1] }}</td>
+                    <td>₹{{ row["amount"] }}</td>
 
                     <td>
-                        <button onclick="openEditPopup('{{ row[0] }}','{{ row[1] }}','{{ row[2] }}','{{ row[3] }}','{{ row[4] }}')">
+                        <button onclick="openEditPopup('{{ row.id }}',
+                    '{{ row.amount }}',
+                    '{{ row.category }}',
+                    '{{ row.date }}',
+                    '{{ row.description }}')">
                             ✏️
                         </button>
                     </td>
 
                     <td>
-                        <button onclick="openDeletePopup('{{ row[0] }}')">
+                        <button onclick="openDeletePopup('{{ row.id}}')">
                             🗑️
                         </button>
                     </td>

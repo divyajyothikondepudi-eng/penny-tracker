@@ -1,4 +1,6 @@
 <head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
    if(localStorage.getItem("theme")==="dark"){
     document.write('<style>body{visibility:hidden;background:#121212;}</style>');
@@ -157,6 +159,7 @@ document.body.style.visibility="visible";
     <form
       action="/update_profile"
       method="POST">
+      
 
     <label>
 
@@ -393,28 +396,77 @@ document.body.style.visibility="visible";
 
                     <h3>🔐 Security</h3>
 
-                    <form action="/change_password" method="POST">
+                  <form action="/change_password" method="POST">
 
-                    <input type="password"
-                    name="current_password"
-                    placeholder="Current Password"
-                    required>
+    <input
+        type="hidden"
+        name="next_url"
+        value="{{ request.path }}">
 
-                    <input type="password"
-                    name="new_password"
-                    placeholder="New Password"
-                    required>
+    <!-- Current Password -->
 
-                    <input type="password"
-                    name="confirm_password"
-                    placeholder="Confirm New Password"
-                    required>
+    <input
+        type="password"
+        id="current_password"
+        name="current_password"
+        placeholder="Current Password"
+        required>
 
-                    <button type="submit">
-                    Update Password
-                    </button>
+    {% with messages = get_flashed_messages(category_filter=["current_error"]) %}
+        {% if messages %}
+            <div id="current_password_error" class="field-error">
+                {{ messages[0] }}
+            </div>
+        {% else %}
+            <div id="current_password_error" class="field-error"></div>
+        {% endif %}
+    {% endwith %}
 
-                    </form>
+
+    <!-- New Password -->
+
+    <input
+        type="password"
+        id="new_password"
+        name="new_password"
+        placeholder="New Password"
+        required>
+
+    {% with messages = get_flashed_messages(category_filter=["new_error"]) %}
+        {% if messages %}
+            <div id="new_password_error" class="field-error">
+                {{ messages[0] }}
+            </div>
+        {% else %}
+            <div id="new_password_error" class="field-error"></div>
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- Confirm Password -->
+
+    <input
+        type="password"
+        id="confirm_password"
+        name="confirm_password"
+        placeholder="Confirm New Password"
+        required>
+
+    {% with messages = get_flashed_messages(category_filter=["confirm_error"]) %}
+        {% if messages %}
+            <div id="confirm_password_error" class="field-error">
+                {{ messages[0] }}
+            </div>
+        {% else %}
+            <div id="confirm_password_error" class="field-error"></div>
+        {% endif %}
+    {% endwith %}
+
+    <button type="submit">
+        Update Password
+    </button>
+
+</form>
 
                 </div>
 
@@ -425,4 +477,24 @@ document.body.style.visibility="visible";
     </div>
 
 </div>
+
+<div id="toast" class="toast"></div>
+
+
+{% if session.get("toast_message") %}
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    showToast(
+        "{{ session.pop('toast_message') }}",
+        "{{ session.pop('toast_type') }}"
+    );
+
+});
+
+</script>
+{% endif %}
+
+
 </body>

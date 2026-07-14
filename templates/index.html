@@ -12,7 +12,7 @@
 
 <header>
 
-    <img src="{{ url_for('static', filename='images/logo.png') }}">
+    <img src="{{ url_for('static', filename='images/budget.png') }}">
 
     <h1>PENNY TRACKER</h1>
 
@@ -91,8 +91,10 @@ PennyTracker gives you clear insights to spend wisely and save for your future.
         <input
             type="password"
             name="password"
+            id="password"
             placeholder="Password"
             required>
+        <div id="password-strength" class="password-strength"></div>
         <input
             type="password"
             name="confirm_password"
@@ -110,19 +112,36 @@ PennyTracker gives you clear insights to spend wisely and save for your future.
 </section>
 
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
 <div id="overlay"></div>
 <div id="toast" class="toast"></div>
+
+{% if open_popup == "login" %}
+<script>
+window.addEventListener("load", function () {
+    openLogin();
+});
+</script>
+{% endif %}
+
+{% if open_popup == "register" %}
+<script>
+window.addEventListener("load", function () {
+    openRegister();
+});
+</script>
+{% endif %}
+
 {% if toast_message %}
 <script>
-window.onload = function () {
+window.addEventListener("load", function () {
     showToast(
         "{{ toast_message }}",
         "{{ toast_type }}"
     );
-};
+});
 </script>
 {% endif %}
-
 </body>
 
 </html>

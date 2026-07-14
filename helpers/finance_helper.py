@@ -1,16 +1,15 @@
-import sqlite3
+
 
 # CALCULATE SUMMARY
 
 
 def calculate_summary(
     cursor,
-    user_id,
     income_where,
     expense_where,
+    budget_where,
     income_params,
     expense_params,
-    budget_where,
     budget_params
 ):
 
@@ -19,36 +18,38 @@ def calculate_summary(
     # =====================
 
     cursor.execute(f"""
-    SELECT COALESCE(SUM(amount),0)
+    SELECT COALESCE(SUM(amount),0) AS total
     FROM income
     WHERE {income_where}
     """, income_params)
 
-    total_income = cursor.fetchone()[0]
+    total_income = cursor.fetchone()["total"]
+
 
     # =====================
     # TOTAL EXPENSE
     # =====================
 
     cursor.execute(f"""
-    SELECT COALESCE(SUM(amount),0)
+    SELECT COALESCE(SUM(amount),0) AS total
     FROM expense
     WHERE {expense_where}
     """, expense_params)
 
-    total_expense = cursor.fetchone()[0]
+    total_expense = cursor.fetchone()["total"]
+
 
     # =====================
     # TOTAL BUDGET
     # =====================
-
     cursor.execute(f"""
-   SELECT COALESCE(SUM(budget_amount),0)
-   FROM budget
-   WHERE {budget_where}
-   """, budget_params)
+    SELECT
+    COALESCE(SUM(budget_amount),0) AS total
+    FROM budget
+    WHERE {budget_where}
+    """, budget_params)
 
-    total_budget = cursor.fetchone()[0]
+    total_budget = cursor.fetchone()["total"]
 
     # =====================
     # SAVINGS
@@ -64,9 +65,11 @@ def calculate_summary(
     if total_income > 0:
 
         savings_rate = round(
-            (savings / total_income) * 100,
-            1
+        (savings / total_income) * 100,
+        1
         )
+
+        savings_rate = max(0, min(100, savings_rate))
 
     else:
 
@@ -79,25 +82,24 @@ def calculate_summary(
     cursor.execute(f"""
     SELECT
     category,
-    SUM(amount)
+    SUM(amount) AS total
     FROM expense
     WHERE {expense_where}
     GROUP BY category
-    ORDER BY SUM(amount) DESC
+    ORDER BY total DESC
     LIMIT 1
     """, expense_params)
 
     top_category_data = cursor.fetchone()
 
     if top_category_data:
-
-        top_category = top_category_data[0]
-        top_category_amount = top_category_data[1]
+        top_category = top_category_data["category"]
+        top_category_amount = top_category_data["total"]
 
     else:
-
         top_category = "None"
         top_category_amount = 0
+    
 
     # =====================
     # SPENDING STYLE
@@ -249,102 +251,10 @@ def calculate_summary(
 
 def get_user_summary(user_id):
 
-    conn = sqlite3.connect("database/pennytracker.db")
-
-    cursor = conn.cursor()
-
-    income_where = "user_id=?"
-
-    expense_where = "user_id=?"
-
-    income_params = (user_id,)
-
-    expense_params = (user_id,)
-
-    summary = calculate_summary(
-
-        cursor,
-
-        user_id,
-
-        income_where,
-
-        expense_where,
-
-        income_params,
-
-        expense_params
-
-    )
-
-    conn.close()
-
-    return summary
+   pass
 
 #SMART INSIGHT
 
 def generate_smart_insight(summary):
 
-    if summary["total_income"] == 0:
-
-        return (
-            "Start recording your income to receive meaningful financial insights."
-        )
-
-    if summary["total_expense"] == 0:
-
-        return (
-            "Excellent! No expenses recorded today. Keep tracking consistently."
-        )
-
-    if summary["savings"] < 0:
-
-        return (
-            "Your expenses are higher than your income. Consider reducing non-essential spending."
-        )
-
-    if summary["health_score"] >= 90:
-
-        return (
-            "Outstanding! Your finances are in excellent shape. Keep up the great work."
-        )
-
-    if summary["health_score"] >= 75:
-
-        return (
-            "You're managing your finances well. Stay consistent with your budget."
-        )
-
-    if summary["savings_rate"] >= 30:
-
-        return (
-            "You're saving more than 30% of your income. That's an excellent saving habit!"
-        )
-
-    if summary["remaining_budget"] <= 0:
-
-        return (
-            "You've used all of your budget. Avoid unnecessary spending until your next budget cycle."
-        )
-
-    if summary["top_category"] == "Food":
-
-        return (
-            "Food is your biggest expense. Cooking at home a little more could increase your savings."
-        )
-
-    if summary["top_category"] == "Shopping":
-
-        return (
-            "Shopping is your largest expense. Reviewing recent purchases may help reduce costs."
-        )
-
-    if summary["top_category"] == "Travel":
-
-        return (
-            "Travel expenses are leading this period. Planning trips ahead can help you save."
-        )
-
-    return (
-        "Keep tracking every transaction. Small improvements lead to big financial success."
-    )
+    pass

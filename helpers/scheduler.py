@@ -75,7 +75,7 @@ def monthly_report_job(app):
 
         conn.close()
 
-        print("Monthly Report Job Started")
+        #print("Monthly Report Job Started")
 
         for user in users:
 
@@ -84,7 +84,7 @@ def monthly_report_job(app):
 def start_scheduler(app):
 
     if scheduler.running:
-        print("Scheduler already running.")
+        #print("Scheduler already running.")
         return
 
     scheduler.add_job(
@@ -144,4 +144,4 @@ def start_scheduler(app):
 
     scheduler.start()
 
-    print("📅 Scheduler started successfully.")
+    #print("📅 Scheduler started successfully.")

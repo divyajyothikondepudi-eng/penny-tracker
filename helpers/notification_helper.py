@@ -176,4 +176,4 @@ def send_monthly_report(user_id):
 
     )
 
-    print("✅ Monthly report sent to", receiver_email)
+    #print("✅ Monthly report sent to", receiver_email)
