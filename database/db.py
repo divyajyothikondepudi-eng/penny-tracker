@@ -15,7 +15,7 @@ def get_db_connection():
         user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD"),
         port=os.getenv("DB_PORT"),
-
+        sslmode="require",
         row_factory=dict_row
 
     )
