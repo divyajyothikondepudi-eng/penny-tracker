@@ -10,6 +10,17 @@ from database.db import get_db_connection
 import os
 
 from werkzeug.utils import secure_filename
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
+import os
+
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+    secure=True
+    )
 
 # INITIALS
 
@@ -135,7 +146,6 @@ def update_profile_name(request):
 
 
 # UPLOAD PROFILE
-
 def upload_profile_image_record(request):
 
     image = request.files["profile_image"]
@@ -143,18 +153,14 @@ def upload_profile_image_record(request):
     if image.filename == "":
         return redirect(url_for("profile"))
 
-    extension = image.filename.rsplit(".", 1)[1].lower()
-
-    filename = f"user_{session['user_id']}.{extension}"
-
-    image_path = os.path.join(
-        "static",
-        "uploads",
-        "profile_images",
-        filename
+    result = cloudinary.uploader.upload(
+        image,
+        folder="pennytracker/profile_images",
+        public_id=f"user_{session['user_id']}",
+        overwrite=True
     )
 
-    image.save(image_path)
+    image_url = result["secure_url"]
 
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -162,14 +168,11 @@ def upload_profile_image_record(request):
     cursor.execute(
         """
         UPDATE users
-
         SET profile_image=%s
-
         WHERE id=%s
         """,
-
         (
-            image_path,
+            image_url,
             session["user_id"]
         )
     )
@@ -185,44 +188,26 @@ def upload_profile_image_record(request):
 
 def remove_profile_image_record():
 
+    cloudinary.uploader.destroy(
+        f"pennytracker/profile_images/user_{session['user_id']}"
+    )
+
     conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute(
         """
-        SELECT profile_image
-
-        FROM users
-
-        WHERE id=%s
-        """,
-
-        (session["user_id"],)
-    )
-
-    user = cursor.fetchone()
-
-    if user and user["profile_image"]:
-
-        if os.path.exists(user["profile_image"]):
-            os.remove(user["profile_image"])
-
-    cursor.execute(
-        """
         UPDATE users
-
         SET profile_image=NULL
-
         WHERE id=%s
         """,
-
         (session["user_id"],)
     )
 
     conn.commit()
     conn.close()
-    return redirect(url_for("dashboard", profile=1))
 
+    return redirect(url_for("dashboard", profile=1))
 
 # PROFILE PAGE
 
